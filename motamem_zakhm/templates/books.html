@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>کتاب متمم زخم</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="body-home">
+<!--Book introduction-->
+<div class="book-info">
+    <h1>کتاب: متمم زخم<br>
+         نویسندگان: مجید طهماسبی،مهدی ایام <br>
+        سال انتشار: ۱۴۰۴</h1>
+    <p>
+        کتاب «متمم زخم» یک مرجع تخصصی و کاربردی در حوزه زخم‌ها است که با هدف ارتقاء دانش و مهارت‌های پرستاران، پزشکان و
+        سایر اعضای تیم درمان زخم نگارش شده است. این کتاب با تمرکز بر مدیریت، ارزیابی و درمان انواع زخم‌ها، شامل زخم‌های
+        فشاری، دیابتی، جراحی و سوختگی، می‌تواند به‌عنوان راهنمای عملی در کلینیک‌ها و مراکز تخصصی زخم مورد استفاده قرار
+        گیرد.
+
+        نویسندگان این کتاب با ارائه تجربه‌های بالینی و توصیه‌های مبتنی بر شواهد علمی، تلاش کرده اند تا اطلاعات جامع
+        و قابل استفاده‌ای برای ارتقاء کیفیت مراقبت و درمان از بیماران ارائه دهند.</p>
+</div>
+<!--Book pdf and sales-link-->
+<div class="book-links">
+    <a href="{{ url_for('static',filename='mz.pdf') }}"><img src="{{ url_for('static',
+            filename='pictures/pdf.png') }}"><span>نگاهی به کتاب متمم زخم</span></a>
+    <a href="https://wa.me/989330296085"><img src="{{ url_for('static',
+            filename='pictures/buy.png') }}"><span>خرید کتاب</span></a>
+</div>
+<!--Background hex-->
+<div class="hex-bg">
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+</div>
+</body>
+</html>

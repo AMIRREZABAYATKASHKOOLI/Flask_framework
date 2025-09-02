@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ویدیو های آموزشی</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="body-home">
+<div class="videos">
+    <div class="vid">
+        <h1>
+            ویدیو های آموزشی (کادر درمان)
+        </h1>
+        <p>
+            این مجموعه ویدیوهای آموزشی ویژه کادر درمان طراحی شده است. محتوای ارائه‌شده شامل نکات تخصصی، دستورالعمل‌های
+            بالینی و مهارت‌های کاربردی است تا پزشکان، پرستاران و سایر اعضای تیم درمان بتوانند در ارائه خدمات بهتر به
+            بیماران نقش مؤثرتری داشته باشند.
+        </p>
+        <a onclick="toggleLinks()">📌 لیست پخش </a> <!--Dynamic-links-->
+        <div id="links"></div>
+        {#  for sub-links  #}
+        <script>
+            const linksData = [
+                {text: "بررسی بیمار دیابتی دارای زخم در ناحیه ی پا", href: "https://www.aparat.com/v/rlmni7d"},
+                {text: "کورت", href: "https://www.aparat.com/v/sri8mkr"},
+                {text: "زحم بستر", href: "https://www.aparat.com/v/pql927k"},
+                {text: "آتل", href: "https://www.aparat.com/v/vik57kk"},
+                {text: "کوتر", href: "https://www.aparat.com/v/llsze37"},
+                {text: "PRP", href: "https://www.aparat.com/v/dkb184r"},
+                {text: "آموزش برداشتن پینه با کراتوریموال", href: "https://www.aparat.com/v/acfq084"},
+                {text: "هایداین", href: "https://www.aparat.com/v/lns487k"},
+                {text: "کلاژن", href: "https://www.aparat.com/v/oik36bh"},
+                {text: "کشت زخم ", href: "https://www.aparat.com/v/hphu0z4"},
+                {text: "فوم", href: "https://www.aparat.com/v/vbzm752"},
+                {text: "چسب هیدروکلوئید و هیدروژل", href: "https://www.aparat.com/v/tklymqh"},
+                {text: "نحوه پانسمان زخم پای دیابتی", href: "https://www.aparat.com/v/gzud398"},
+                {text: "بررسی بیمار با پای دیابتی ", href: "https://www.aparat.com/v/lxkjg5s"},
+                {text: "کالوس و پینه", href: "https://www.aparat.com/v/wlw9d01"},
+                {text: "نحوه شستن زخم", href: "https://www.aparat.com/v/qktokvv"},
+                {text: "دبرید", href: "https://www.aparat.com/v/qno2bjz"}
+            ];
+
+            let isVisible = false;
+
+            function toggleLinks() {
+                const container = document.getElementById("links");
+                container.innerHTML = ""; // پاکسازی قبلی
+
+                if (!isVisible) {
+                    linksData.forEach((link, index) => {
+                        let a = document.createElement("a");
+                        a.href = link.href;
+                        a.innerText = link.text;
+                        container.appendChild(a);
+
+                        setTimeout(() => {
+                            a.classList.add("show");
+                        }, 100 * index);
+                    });
+                    isVisible = true;
+                } else {
+                    isVisible = false;
+                }
+            }
+        </script>
+    </div>
+    <div class="vid">
+        <h1>
+            ویدیو های آموزشی (همراه بیمار)
+        </h1>
+        <p>
+            این بخش از ویدیوهای آموزشی ویژه خانواده و همراهان بیماران آماده شده است.
+            هدف، آشنایی با مراقبت‌های پایه، نکات ساده و کاربردی و روش‌های حمایت از بیمار در محیط خانه یا بیمارستان است
+            تا همراهان بتوانند در کنار تیم درمان،
+            مراقبتی بهتر و ایمن‌تر فراهم کنند.
+        </p>
+        <a href="https://www.aparat.com/Motammem_zakhm#search"><span>همراهان بیمار</span></a>
+    </div>
+</div>
+<!--Background hex-->
+<div class="hex-bg">
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+</div>
+</body>
+</html>

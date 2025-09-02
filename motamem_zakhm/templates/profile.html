@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب کاربری</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="body-form">
+<div class="profile">
+    <p>نام کاربری شما:{{ user.username }}</p>
+    <p>شماره تماس :{{ user.tel }}</p>
+    <p>آخرین نمره آزمون:{{ user.score if user.score is not none else 'هنوز آزمونی نداده اید!' }}</p>  <!--Last user score-->
+    <a href="{{ url_for('home') }}">صفحه خانه</a>
+</div>
+<!--Background hex-->
+<div class="hex-bg">
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="body-form">
+<div class="login-container">
+    <h1>ورود به حساب کاربری</h1>
+    <!-- flash message -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <p class="{{ category }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    <div class="login-form">
+        <form method="post">
+            <div class="input-group">
+                <label for="username">نام کاربری:</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="username" name="username" placeholder="نام کاربری خود را وارد کنید" required>
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="password">رمز عبور:</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" name="password" placeholder="رمز عبور خود را وارد کنید"
+                           required>
+                </div>
+            </div>
+            <button type="submit" class="login-signin-btn">ورود</button>
+            <p>ثبت‌نام نکرده‌اید؟ <a href="{{ url_for('sign_in') }}">ثبت‌نام</a></p>
+        </form>
+    </div>
+</div>
+<!--Background hex-->
+<div class="hex-bg">
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+</div>
+</body>
+</html>

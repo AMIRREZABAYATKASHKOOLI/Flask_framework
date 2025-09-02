@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fa" dir=rtl>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width ,initial-scale=1.0">
+    <title>متمم زخم</title>
+    <link rel="stylesheet" href="{{ url_for('static' , filename='style.css' ) }}"/>
+    <link rel=icon" type="image/x-icon" href="{{ url_for('static' , filename='favicon.ico' ) }} ?v=10">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="body-home">
+<!--Animated text-->
+<div class="animated-text">
+    <p>به سایت متمم زخم خوش آمدید😌🌺 .
+        انواع مطالب و فیلم های آموزشی به همراه آزمون و جوایز و تخفیف خرید کتاب
+        رزرو نوبت کلینیک و خدمات در منزل</p>
+</div>
+<!--Links for signin-login-->
+<div class="signin-login-link">
+    {% if username %}
+    {{ user.username }} <br>
+    {% if user %}
+    <a href="{{ url_for('profile' ,username=username) }}"> پروفایل </a>
+    {% endif %}
+    <a href="{{ url_for('logout') }}">خروج</a>
+    {% else %}
+    <a href="{{ url_for('sign_in') }}">ثبت‌نام</a> |
+    <a href="{{ url_for('login') }}"> ورود </a>
+    {% endif %}
+</div>
+<!--Dynamic-button(contact us)-->
+<div class="fab-container" id="fabContainer">
+
+    <button class="fab"><i class="fa-solid fa-message"></i></button>
+
+
+    <div class="fab-options">
+        <a href="https://wa.me/989330296085" target="_blank">
+            <img src="{{ url_for('static',filename='pictures/whatsapp.png') }}">
+        </a>
+        <a href="https://eitaa.com/Taleblariyan" target="_blank">
+            <img src="{{ url_for('static',filename='pictures/eitaa.png') }}">
+            <a href="https://bale.ai/taleblariyan" target="_blank">
+                <img src="{{ url_for('static',filename='pictures/bale.png') }}">
+            </a>
+    </div>
+</div>
+<script>
+    const fabContainer = document.getElementById("fabContainer");
+    const fabBtn = fabContainer.querySelector(".fab");
+
+    fabBtn.addEventListener("click", () => {
+        fabContainer.classList.toggle("active");
+    });
+</script>
+<!--Options-links-->
+<div class="options-links">
+    <a href="{{ url_for('videos') }}"><img src="{{ url_for('static',
+            filename='pictures/videos.png') }}"><span>فیلم های آموزشی</span></a>
+    <a href="{{ url_for('books') }}"><img src="{{ url_for('static',
+            filename='pictures/book.png') }}"><span>کتاب متمم زخم</span></a>
+    <a href="https://wa.me/989330296085"><img src="{{ url_for('static',
+            filename='pictures/clinic.png') }}"><span>دریافت نوبت از کلینیک</span></a>
+    <a href="{{ url_for('exams') }}"><img src="{{ url_for('static',
+            filename='pictures/exam.png') }}"><span>آزمون ها</span></a>
+</div>
+<!--Introducing team members(slide-show)-->
+<div class="slideshow">
+    <div class="slide">
+        <img src="{{ url_for('static',filename='pictures/motamem.png') }}">
+        <div class="info">
+            <h3>تیم متمم زخم</h3>
+            <p>تیم متمم زخم؛ ترکیبی از درمان حرفه‌ای و آموزش علمی.
+                ما زخم را فقط درمان نمی‌کنیم، بلکه توانمندی و آرامش را به زندگی شما بازمی‌گردانیم.</p>
+        </div>
+    </div>
+    <div class="slide">
+        <img src="{{ url_for('static',filename='pictures/majid.png') }}" alt="عضو ۱">
+        <div class="info">
+            <h3>مجید طهماسبی</h3>
+            <p>فارغ التحصیل پرستاری از دانشگاه علوم پزشکی شیراز
+                دارای ۲ سال سابقه بالینی در زمینه درمان زخم
+                <br><b>محقق و نویسنده کتاب در زمینه زخم</b></p>
+        </div>
+    </div>
+    <div class="slide">
+        <img src="{{ url_for('static',filename='pictures/ayam.png') }}">
+        <div class="info">
+            <h3>مهدی ایام</h3>
+            <p>فارغ التحصیل تغذیه از دانشگاه علوم پزشکی شیراز
+                <br><b>محقق و نویسنده کتاب در زمینه زخم</b></p>
+        </div>
+    </div>
+    <div class="slide">
+        <img src="{{ url_for('static',filename='pictures/bayat.png') }}">
+        <div class="info">
+            <h3>امیررضا بیات</h3>
+            <p>فارغ التحصیل پرستاری از دانشگاه علوم پزشکی شیراز
+                دانشجوی ارشد پرستاری <br><b>برنامه نویس (توسعه وبسایت)</b></p>
+        </div>
+    </div>
+    <div class="slide">
+        <img src="{{ url_for('static',filename='pictures/mojtaba.png') }}">
+        <div class="info">
+            <h3>مجتبی تارخ</h3>
+            <p>فارغ التحصیل پرستاری از دانشگاه علوم پزشکی شیراز
+                دانشجوی ارشد مدیریت با رتبه یک کنکور مدیریت
+                <br>
+                <b>طراح کتاب</b></p>
+        </div>
+    </div>
+    <div class="slide">
+        <img src="{{ url_for('static',filename='pictures/noor.png') }}">
+        <div class="info">
+            <h3>محمد حسن ارادت</h3>
+            <p>فارغ التحصیل هوشبری از دانشگاه علوم پزشکی شیراز
+                استریت هوشبری <br><b>مسئول فیلم های آموزشی</b></p>
+        </div>
+    </div>
+</div>
+<!--background hex-->
+<div class="hex-bg">
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+    <div class="hex"></div>
+</div>
+</body>
+</html>
+
